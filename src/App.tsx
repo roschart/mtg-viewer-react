@@ -1,21 +1,14 @@
 // import { useState } from 'react'
 import './App.css'
+import { useReducer } from "react";
+import { appReducer, initialState } from "./state/app-state";
+import SearchPanel  from "./components/SearchPanel"
 
 export default function App() {
+  const [state, dispatch] = useReducer(appReducer, initialState)
   return (
     <div className="flex flex-row h-full w-full">
-      <section className="basis-1/4 p-4 bg-white shadow overflow-y-auto">
-        <input
-          type="text"
-          placeholder="Nombre de carta"
-          className="border p-2 rounded w-full mb-2"
-        />
-        <button className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">
-          Buscar
-        </button>
-        <ul className="mt-4 space-y-1 text-sm text-gray-700">
-        </ul>
-      </section>
+      <SearchPanel dispatch={dispatch} />
 
       {/* Sección del Deck */}
       <section className="basis-1/4 p-4 bg-gray-100 overflow-y-auto">
