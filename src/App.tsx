@@ -8,7 +8,7 @@ export default function App() {
   const [state, dispatch] = useReducer(appReducer, initialState)
   return (
     <div className="flex flex-row h-full w-full">
-      <SearchPanel dispatch={dispatch} />
+      <SearchPanel dispatch={dispatch} results={state.results} />
 
       {/* Sección del Deck */}
       <section className="basis-1/4 p-4 bg-gray-100 overflow-y-auto">
