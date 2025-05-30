@@ -2,7 +2,8 @@
 import './App.css'
 import { useReducer } from "react";
 import { appReducer, initialState } from "./state/app-state";
-import SearchPanel  from "./components/SearchPanel"
+import SearchPanel from "./components/SearchPanel"
+import CardList from './components/CardList';
 
 export default function App() {
   const [state, dispatch] = useReducer(appReducer, initialState)
@@ -14,8 +15,13 @@ export default function App() {
       <section className="basis-1/4 p-4 bg-gray-100 overflow-y-auto">
         <h2 className="text-xl font-semibold mb-2">Deck</h2>
         <ul className="space-y-1 text-gray-800">
+          <CardList
+            cards={state.deck}
+            onClick={(card) => console.log("Deck card clicked:", card.name)}
+          />
         </ul>
       </section>
+
 
       {/* Sección de Detalle */}
       <section className="basis-1/2 p-4 bg-white overflow-y-auto">

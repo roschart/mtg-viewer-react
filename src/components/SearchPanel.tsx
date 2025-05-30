@@ -27,6 +27,7 @@ export default function SearchPanel({ dispatch, results }: Props) {
     }
 
     function handleClick(card: Card) {
+        dispatch({type: "AddToDeck", card})
         dispatch({ type: "SelectCard", card });
     }
     

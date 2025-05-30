@@ -18,6 +18,7 @@ export function appReducer(state: AppState, action: Action): AppState {
     case "SearchCompleted":
       return { ...state, results: action.results };
     case "AddToDeck":
+      if (state.deck.find(c => c.name === action.card.name)) return state;
       return { ...state, deck: [...state.deck, action.card] };
     case "RemoveFromDeck":
       return { ...state, deck: state.deck.filter(c => c !== action.card) };
