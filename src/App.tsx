@@ -19,6 +19,7 @@ export default function App() {
           <CardList
             cards={state.deck}
             onClick={(card) => dispatch({type:"SelectCard", card})}
+            onRemove={(card)=> dispatch({type: "RemoveFromDeck", card})}
           />
         </ul>
       </section>
