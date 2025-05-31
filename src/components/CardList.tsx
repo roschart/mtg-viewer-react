@@ -20,7 +20,7 @@ export default function CardList({ cards, onClick, onRemove }: Props) {
           className="flex justify-between items-center cursor-pointer hover:bg-gray-100 px-1"
           onClick={() => onClick(card)}
         >
-          <span>{card.name}</span>
+          <span>{card.name} {card.mana_cost}</span>
           {onRemove && (
             <a
               href="#"
